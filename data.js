@@ -80,6 +80,7 @@ window.MALATANA_DATA = {
     [-7.28040, 110.04870],
     [-7.28008, 110.04995],
     [-7.27938, 110.05115],
+    [-7.27938, 110.05200],
     [-7.27905, 110.05235],
     [-7.27805, 110.05350],
     [-7.27850, 110.05440],
@@ -131,6 +132,14 @@ window.MALATANA_DATA = {
       [-7.28140, 110.05245],
       [-7.28115, 110.05315],
       [-7.28175, 110.05425]
+    ],
+    [
+      [-7.27955, 110.05031],
+      [-7.27939, 110.05113],
+      [-7.27940, 110.05182],
+      [-7.27936, 110.05202],
+      [-7.27889, 110.05245],
+      [-7.27829, 110.05321]
     ]
   ],
   harmonyLine: [
@@ -216,29 +225,29 @@ window.MALATANA_DATA = {
       num: "04",
       code: "MLT-04",
       name: "Lumpang Dongkol",
-      subtitle: "Situs Artefak Batu & Peninggalan Tradisi Leluhur Malatan",
+      subtitle: "Situs Artefak Batu di Alur Sungai Utara Dusun Malatan",
       cat: "sejarah",
       catLabel: "Sejarah & Adat",
       color: "#e07a5f",
-      lat: -7.27965,
-      lng: 110.05175,
-      elev: 1326,
+      lat: -7.27940,
+      lng: 110.05182,
+      elev: 1325,
       gpsVerified: false,
-      desc: "Situs peninggalan tradisional berupa lumpang batu (Lumpang Dongkol) di Dusun Malatan yang menjadi penanda sejarah permukiman lama dan warisan kebudayaan agraris masyarakat lereng Gunung Sindoro.",
+      desc: "Situs peninggalan tradisional berupa lumpang batu (Lumpang Dongkol) yang berada di kawasan alur sungai sisi utara Dusun Malatan. Menjadi penanda sejarah permukiman lama dan warisan kebudayaan agraris masyarakat lereng Gunung Sindoro.",
       specs: {
-        "Koordinat WGS84": "-7.279650, 110.051750",
-        "Elevasi": "± 1.326 mdpl",
+        "Koordinat WGS84": "-7.279400, 110.051820",
+        "Elevasi": "± 1.325 mdpl",
         "Kategori Warisan": "Artefak Batu & Cagar Budaya Lokal",
-        "Lokasi": "Kawasan Permukiman Dusun Malatan, Desa Bansari",
-        "Status Koordinat": "Perkiraan (perlu verifikasi GPS lapangan)"
+        "Lokasi": "Alur Sungai Utara, Dusun Malatan, Desa Bansari",
+        "Status Koordinat": "Perkiraan tepi alur sungai utara (perlu verifikasi GPS lapangan)"
       }
     },
     {
       id: "gedung-kesenian",
       num: "05",
       code: "MLT-05",
-      name: "Gedung Kesenian Dusun Malatan",
-      subtitle: "Pusat Komunitas, Musyawarah & Seni Rakyat",
+      name: "Gedung Kesenian & Balai Warga Dusun Malatan",
+      subtitle: "Pusat Kesenian Rakyat, Balai Musyawarah & Posyandu Dusun",
       cat: "budaya",
       catLabel: "Budaya & Sosial",
       color: "#f59e0b",
@@ -246,41 +255,20 @@ window.MALATANA_DATA = {
       lng: 110.05286,
       elev: 1315,
       gpsVerified: true,
-      desc: "Pusat komunitas dan Gedung Kesenian Dusun Malatan di simpang utama dusun untuk latihan kesenian rakyat (Jaran Kepang, Topeng Ireng, Kubro Siswo), musyawarah dusun, dan gelaran Merti Dusun.",
+      desc: "Gedung Kesenian sekaligus Balai Warga Dusun Malatan di simpang utama dusun. Berfungsi sebagai tempat latihan kesenian rakyat (Jaran Kepang, Topeng Ireng, Kubro Siswo), gelaran Merti Dusun, pelayanan RT/RW dan Posyandu, serta ruang musyawarah warga (tercatat sebagai tuan rumah Musrenbang Kecamatan Bansari 2019).",
       specs: {
         "Koordinat WGS84": "-7.279900, 110.052860",
         "Elevasi": "± 1.315 mdpl",
         "Alamat": "Simpang Utama Tengah, Dusun Malatan",
-        "Kesenian Utama": "Jaran Kepang, Topeng Ireng & Karawitan",
+        "Fungsi Utama": "Gedung Kesenian, Balai Warga, Posyandu & Musyawarah",
+        "Arsip Penting": "Lokasi Musrenbang Kec. Bansari 2019 (Pemprov Jateng)",
         "Status Koordinat": "Terverifikasi Google Maps"
       }
     },
     {
-      id: "balai-warga",
+      id: "tpq-malatana",
       num: "06",
       code: "MLT-06",
-      name: "Balai Warga & Posyandu Dusun Malatan",
-      subtitle: "Pelayanan RT/RW, Musrenbang & Kesehatan Warga",
-      cat: "budaya",
-      catLabel: "Budaya & Sosial",
-      color: "#f59e0b",
-      lat: -7.27971,
-      lng: 110.05244,
-      elev: 1317,
-      gpsVerified: false,
-      desc: "Ruang pelayanan administrasi RT/RW, Posyandu balita dan lansia, serta balai rembug warga dekat simpang Gedung Kesenian. Tercatat sebagai tuan rumah Musrenbang Kecamatan Bansari tahun 2019.",
-      specs: {
-        "Koordinat WGS84": "-7.279710, 110.052440",
-        "Elevasi": "± 1.317 mdpl",
-        "Alamat": "Pertigaan Tengah, Dusun Malatan",
-        "Arsip Penting": "Lokasi Musrenbang Kec. Bansari 2019 (Pemprov Jateng)",
-        "Status Koordinat": "Terverifikasi Lapangan"
-      }
-    },
-    {
-      id: "tpq-malatana",
-      num: "07",
-      code: "MLT-07",
       name: "TPQ & Madrasah Diniyah Al-Muqorobbin",
       subtitle: "Pendidikan Keagamaan & Literasi Anak Dusun",
       cat: "ibadah",
@@ -301,8 +289,8 @@ window.MALATANA_DATA = {
     },
     {
       id: "mushola-blok-timur",
-      num: "08",
-      code: "MLT-08",
+      num: "07",
+      code: "MLT-07",
       name: "Mushola & Pos Ronda Blok Timur",
       subtitle: "Simpul Keamanan & Ibadah Permukiman Timur",
       cat: "ibadah",
@@ -323,10 +311,10 @@ window.MALATANA_DATA = {
     },
     {
       id: "sendang-terasering-utara",
-      num: "09",
-      code: "MLT-09",
+      num: "08",
+      code: "MLT-08",
       name: "Sendang & Hulu Mata Air Utara",
-      subtitle: "Sumber Mata Air Alami & Penyangga Ekologi",
+      subtitle: "Sumber Mata Air Alami (Titik Belum Terverifikasi Lapangan)",
       cat: "sejarah",
       catLabel: "Sejarah & Adat",
       color: "#e07a5f",
@@ -334,19 +322,19 @@ window.MALATANA_DATA = {
       lng: 110.05285,
       elev: 1321,
       gpsVerified: false,
-      desc: "Kawasan sumber mata air alami (sendang) dan terasering hijau di bagian utara permukiman Dusun Malatan yang menopang kebutuhan air warga sejak masa awal pembukaan dukuh.",
+      desc: "Kawasan sumber mata air alami (sendang) di sisi utara Dusun Malatan dekat area pemakaman umum. Titik koordinat pastinya saat ini masih berupa perkiraan awal dan belum terverifikasi pengukuran lapangan.",
       specs: {
-        "Koordinat WGS84": "-7.278850, 110.052850",
+        "Koordinat WGS84": "-7.278850, 110.052850 (perkiraan)",
         "Elevasi": "± 1.321 mdpl",
         "Alamat": "Lembah Hijau Utara, Dusun Malatan",
         "Tradisi Terkait": "Konservasi Mata Air & Sedekah Bumi",
-        "Status Koordinat": "Terverifikasi Citra Satelit"
+        "Status Koordinat": "Belum terverifikasi lapangan"
       }
     },
     {
       id: "terasering-agraris-sindoro",
-      num: "10",
-      code: "MLT-10",
+      num: "09",
+      code: "MLT-09",
       name: "Terasering Tembakau & Hortikultura Lereng Sindoro",
       subtitle: "Lanskap Agraris & Pengolahan Tembakau Tradisional",
       cat: "agraris",
