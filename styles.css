@@ -363,7 +363,8 @@ html, body {
 .swatch-boundary { background: #10b981; }
 .swatch-desa { background: repeating-linear-gradient(90deg, #dc2626 0 4px, #ffffff 4px 6px); border: 1px solid #dc2626; }
 .swatch-focus { background: linear-gradient(135deg, #10b981 50%, #64748b 50%); }
-.leaflet-tile-pane.bw-outside { filter: grayscale(100%) brightness(0.75) contrast(1.05); }
+.bw-mask-pane { mix-blend-mode: saturation; pointer-events: none; }
+.bw-dim-pane { pointer-events: none; }
 
 .core-dusun-label {
   background: linear-gradient(135deg, rgba(6, 78, 59, 0.94), rgba(16, 185, 129, 0.94)) !important;
@@ -1074,16 +1075,11 @@ html, body {
 .c3d-chk input { accent-color: #10b981; }
 
 /* Smooth Blur + Crossfade Transition when switching basemaps */
-.leaflet-tile-pane,
-.focus-tile-pane {
+.leaflet-tile-pane {
   transition: opacity 0.36s ease, filter 0.36s ease;
 }
 .basemap-blur-fade {
   filter: blur(6px) !important;
-  opacity: 0.45 !important;
-}
-.leaflet-tile-pane.bw-outside.basemap-blur-fade {
-  filter: grayscale(100%) brightness(0.75) contrast(1.05) blur(6px) !important;
   opacity: 0.45 !important;
 }
 

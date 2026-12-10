@@ -47,9 +47,10 @@
   let bufferCircle = null;
   let pendingSurveyLatLng = null;
 
-  // Route & Elevation layers
+  // Route, Elevation & 3D Map references
   let routeLayer = null;
   let elevHoverMarker = null;
+  let map3d = null;
 
   // DOM Elements
   const sidebar = document.getElementById("sidebar");
@@ -120,80 +121,63 @@
   let currentBasemap = "hybrid";
   basemaps[currentBasemap].addTo(map);
 
-  // Dual-tile SVG ClipPath for true black-and-white outside Desa Bansari & full-color inside
-  map.createPane("focusTilePane");
-  const focusTilePane = map.getPane("focusTilePane");
-  focusTilePane.classList.add("focus-tile-pane");
-  focusTilePane.style.zIndex = 205;
-  focusTilePane.style.pointerEvents = "none";
+  // Outside Desa Bansari = pure grayscale (no color), Inside Desa Bansari = full color
+  // Single tile layer + inverted polygon mask in mix-blend-mode: color pane (zero duplicate tile fetches)
+  map.createPane("bwMaskPane");
+  const bwMaskPane = map.getPane("bwMaskPane");
+  bwMaskPane.classList.add("bw-mask-pane");
+  bwMaskPane.style.zIndex = 250;
+  bwMaskPane.style.pointerEvents = "none";
 
-  const focusBasemaps = {
-    hybrid: L.tileLayer(
-      "https://mt{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
-      { pane: "focusTilePane", subdomains: ["0", "1", "2", "3"], maxNativeZoom: 20, maxZoom: 21 }
-    ),
-    satellite: L.tileLayer(
-      "https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",
-      { pane: "focusTilePane", subdomains: ["0", "1", "2", "3"], maxNativeZoom: 20, maxZoom: 21 }
-    ),
-    gmaps: L.tileLayer(
-      "https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
-      { pane: "focusTilePane", subdomains: ["0", "1", "2", "3"], maxNativeZoom: 20, maxZoom: 21 }
-    ),
-    terrain: L.tileLayer(
-      "https://mt{s}.google.com/vt/lyrs=p&x={x}&y={y}&z={z}",
-      { pane: "focusTilePane", subdomains: ["0", "1", "2", "3"], maxNativeZoom: 18, maxZoom: 21 }
-    ),
-    dark: L.tileLayer(
-      "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-      { pane: "focusTilePane", className: "dark-tiles", maxNativeZoom: 19, maxZoom: 21 }
-    )
-  };
+  map.createPane("bwDimPane");
+  const bwDimPane = map.getPane("bwDimPane");
+  bwDimPane.classList.add("bw-dim-pane");
+  bwDimPane.style.zIndex = 252;
+  bwDimPane.style.pointerEvents = "none";
 
-  let focusEnabled = true;
-  if (DATA.desaBansariBoundary) {
-    const svgNS = "http://www.w3.org/2000/svg";
-    const clipSvg = document.createElementNS(svgNS, "svg");
-    clipSvg.setAttribute("aria-hidden", "true");
-    clipSvg.style.cssText = "position:fixed;width:0;height:0;pointer-events:none;";
-    const defs = document.createElementNS(svgNS, "defs");
-    const clipPath = document.createElementNS(svgNS, "clipPath");
-    clipPath.setAttribute("id", "bansariClip");
-    clipPath.setAttribute("clipPathUnits", "userSpaceOnUse");
-    const clipPoly = document.createElementNS(svgNS, "polygon");
-    clipPath.appendChild(clipPoly);
-    defs.appendChild(clipPath);
-    clipSvg.appendChild(defs);
-    document.body.appendChild(clipSvg);
+  const WORLD_OUTER_RING = [
+    [-85, -180],
+    [-85, 180],
+    [85, 180],
+    [85, -180]
+  ];
 
-    focusTilePane.style.clipPath = "url(#bansariClip)";
-    focusTilePane.style.webkitClipPath = "url(#bansariClip)";
+  const bwMaskLayer = L.featureGroup().addTo(map);
+  if (DATA.desaBansariBoundary && DATA.desaBansariBoundary.length >= 3) {
+    const bwMaskRenderer = L.svg({ pane: "bwMaskPane", padding: 1.0 }).addTo(map);
+    const bwDimRenderer = L.svg({ pane: "bwDimPane", padding: 1.0 }).addTo(map);
 
-    const updateBansariClip = () => {
-      const pts = DATA.desaBansariBoundary
-        .map((c) => {
-          const pt = map.latLngToLayerPoint(c);
-          return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
-        })
-        .join(" ");
-      clipPoly.setAttribute("points", pts);
-    };
-    map.on("move zoom viewreset zoomend", updateBansariClip);
-    updateBansariClip();
+    // Pure desaturation outside Desa Bansari while preserving satellite luminance & detail
+    L.polygon([WORLD_OUTER_RING, DATA.desaBansariBoundary], {
+      renderer: bwMaskRenderer,
+      pane: "bwMaskPane",
+      stroke: false,
+      fill: true,
+      fillColor: "#000000",
+      fillOpacity: 1,
+      fillRule: "evenodd",
+      interactive: false
+    }).addTo(bwMaskLayer);
+
+    // Subtle dimming outside Desa Bansari so the colored village area stands out clearly
+    L.polygon([WORLD_OUTER_RING, DATA.desaBansariBoundary], {
+      renderer: bwDimRenderer,
+      pane: "bwDimPane",
+      stroke: false,
+      fill: true,
+      fillColor: "#0a0f18",
+      fillOpacity: 0.24,
+      fillRule: "evenodd",
+      interactive: false
+    }).addTo(bwMaskLayer);
   }
 
+  let focusEnabled = true;
   function syncDesaFocus() {
-    const tilePane = map.getPane("tilePane");
-    if (focusEnabled) {
-      tilePane.classList.add("bw-outside");
-      if (!map.hasLayer(focusBasemaps[currentBasemap])) {
-        focusBasemaps[currentBasemap].addTo(map);
-      }
-    } else {
-      tilePane.classList.remove("bw-outside");
-      Object.values(focusBasemaps).forEach((layer) => {
-        if (map.hasLayer(layer)) map.removeLayer(layer);
-      });
+    bwMaskPane.style.display = focusEnabled ? "" : "none";
+    bwDimPane.style.display = focusEnabled ? "" : "none";
+    if (map3d && map3d.getLayer("desa-outside-mask-fill")) {
+      map3d.setLayoutProperty("desa-outside-mask-fill", "visibility", focusEnabled ? "visible" : "none");
     }
   }
   syncDesaFocus();
@@ -274,8 +258,8 @@
     fillOpacity: 0.04
   }).addTo(boundaryLayer);
   malatanBoundary.bindTooltip(`★ DUSUN MALATAN · PUSAT (${dusunAreaHa} ha)`, {
-    permanent: true,
-    direction: "center",
+    sticky: true,
+    direction: "top",
     className: "core-dusun-label"
   });
 
@@ -305,7 +289,7 @@
     });
   }
 
-  // (Outside B&W spotlight is handled by tilePane.bw-outside + clipped focusTilePane)
+  // (Outside B&W spotlight is handled by bwMaskLayer in bwMaskPane + bwDimPane)
 
   const roadLayer = L.layerGroup();
   DATA.roads.forEach((coords) => {
@@ -318,15 +302,16 @@
   });
 
   const harmonyLayer = L.layerGroup();
+  const harmonyDistM = Math.round(calcPolylineLength([DATA.harmonyLine]));
   const harmonyLine = L.polyline(DATA.harmonyLine, { color: "#ec4899", weight: 2.8, dashArray: "5 5" }).addTo(harmonyLayer);
-  harmonyLine.bindTooltip("Simpul Harmoni Lintas Iman (±82,4 m)", { sticky: true });
+  harmonyLine.bindTooltip(`Simpul Harmoni Lintas Iman (±${harmonyDistM} m)`, { sticky: true });
 
   // Activity Density Zone Layer (Heatmap-like radial zones)
   const heatmapLayer = L.layerGroup();
   const activityZones = [
     { coords: [-7.28058, 110.05173], radius: 110, color: "#10b981", label: "Zona Inti Bina Damai (Masjid - TPQ - GKJ)" },
-    { coords: [-7.27990, 110.05286], radius: 60, color: "#f59e0b", label: "Zona Sosial & Gedung Kesenian Malatan" },
-    { coords: [-7.28145, 110.05200], radius: 85, color: "#ef4444", label: "Zona Ekonomi Agraris & Niaga Warga" }
+    { coords: [-7.27990, 110.05286], radius: 65, color: "#f59e0b", label: "Zona Sosial & Gedung Kesenian Malatan" },
+    { coords: [-7.28000, 110.05090], radius: 90, color: "#e07a5f", label: "Zona Sejarah & Adat (Makam Mbah Kyai Malat - Lumpang Dongkol)" }
   ];
   activityZones.forEach((z) => {
     L.circle(z.coords, {
@@ -540,23 +525,21 @@
 
     const tilePane = map.getPane("tilePane");
     tilePane.classList.add("basemap-blur-fade");
-    focusTilePane.classList.add("basemap-blur-fade");
 
     document.querySelectorAll(".bm-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
     setTimeout(() => {
+      clearWaybackLayers();
+      tmBar.style.display = "none";
+      btnToggleTM.classList.remove("active");
       map.removeLayer(basemaps[currentBasemap]);
-      if (map.hasLayer(focusBasemaps[currentBasemap])) {
-        map.removeLayer(focusBasemaps[currentBasemap]);
-      }
       basemaps[bm].addTo(map);
       currentBasemap = bm;
       syncDesaFocus();
 
       const clearBlur = () => {
         tilePane.classList.remove("basemap-blur-fade");
-        focusTilePane.classList.remove("basemap-blur-fade");
       };
       basemaps[bm].once("load", clearBlur);
       setTimeout(clearBlur, 350);
@@ -831,12 +814,13 @@
     const padX = 36;
     const padY = 20;
 
-    const minElev = 1230;
-    const maxElev = 1270;
+    const elevs = transect.map((p) => p.elev);
+    const minElev = Math.floor((Math.min(...elevs) - 5) / 5) * 5;
+    const maxElev = Math.ceil((Math.max(...elevs) + 5) / 5) * 5;
 
     const points = transect.map((p, idx) => {
-      const x = padX + (idx / (transect.length - 1)) * (width - padX * 2);
-      const y = height - padY - ((p.elev - minElev) / (maxElev - minElev)) * (height - padY * 2);
+      const x = padX + (idx / Math.max(1, transect.length - 1)) * (width - padX * 2);
+      const y = height - padY - ((p.elev - minElev) / Math.max(1, maxElev - minElev)) * (height - padY * 2);
       return { x, y, poi: p };
     });
 
@@ -853,8 +837,8 @@
         </defs>
         <line x1="${padX}" y1="${padY}" x2="${width - padX}" y2="${padY}" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 3"/>
         <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="rgba(255,255,255,0.12)"/>
-        <text x="4" y="${padY + 4}" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">1270m</text>
-        <text x="4" y="${height - padY}" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">1230m</text>
+        <text x="4" y="${padY + 4}" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">${maxElev}m</text>
+        <text x="4" y="${height - padY}" fill="#94a3b8" font-size="10" font-family="JetBrains Mono">${minElev}m</text>
         <path d="${areaPath}" fill="url(#elevGrad)" />
         <path d="${linePath}" fill="none" stroke="#10b981" stroke-width="2.5" />
         ${points
@@ -938,7 +922,7 @@
       color: catMeta.color,
       lat: pendingSurveyLatLng.lat,
       lng: pendingSurveyLatLng.lng,
-      elev: parseInt(document.getElementById("svElev").value, 10) || 1248,
+      elev: parseInt(document.getElementById("svElev").value, 10) || 1320,
       gpsVerified: true,
       isCustom: true,
       desc: document.getElementById("svDesc").value.trim() || "Data ditambahkan melalui alat survei WebGIS Dusun Malatana.",
@@ -1216,25 +1200,19 @@
   const btnToggleTM = document.getElementById("btnToggleTM");
   const btnCloseTM = document.getElementById("btnCloseTM");
   let waybackBaseLayer = null;
-  let waybackFocusLayer = null;
 
   function clearWaybackLayers() {
     if (waybackBaseLayer && map.hasLayer(waybackBaseLayer)) map.removeLayer(waybackBaseLayer);
-    if (waybackFocusLayer && map.hasLayer(waybackFocusLayer)) map.removeLayer(waybackFocusLayer);
     waybackBaseLayer = null;
-    waybackFocusLayer = null;
   }
 
   function applyWaybackYear(rel, year) {
     clearWaybackLayers();
     if (map.hasLayer(basemaps[currentBasemap])) map.removeLayer(basemaps[currentBasemap]);
-    if (map.hasLayer(focusBasemaps[currentBasemap])) map.removeLayer(focusBasemaps[currentBasemap]);
 
     const tmUrl = `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${rel}/{z}/{y}/{x}`;
     waybackBaseLayer = L.tileLayer(tmUrl, { maxNativeZoom: 17, maxZoom: 21, attribution: `Esri Wayback ${year}` }).addTo(map);
-    if (focusEnabled) {
-      waybackFocusLayer = L.tileLayer(tmUrl, { pane: "focusTilePane", maxNativeZoom: 17, maxZoom: 21 }).addTo(map);
-    }
+    syncDesaFocus();
     showToast(`Citra Satelit Tahun ${year} dimuat`);
   }
 
@@ -1276,7 +1254,6 @@
   const rangeBearing = document.getElementById("rangeBearing");
   const valPitch = document.getElementById("valPitch");
   const valBearing = document.getElementById("valBearing");
-  let map3d = null;
   let orbitTimer = null;
 
   function toGeoJsonRing(coords) {
@@ -1402,11 +1379,37 @@
         paint: { "line-color": "#10b981", "line-width": 3 }
       });
 
-      // Outer Desa Bansari border
+      // Outer Desa Bansari border & desaturated shroud outside Desa Bansari
       if (DATA.desaBansariBoundary) {
+        const outerWorldRing = [
+          [109.5, -7.8],
+          [110.6, -7.8],
+          [110.6, -6.8],
+          [109.5, -6.8],
+          [109.5, -7.8]
+        ];
+        const desaRing = toGeoJsonRing(DATA.desaBansariBoundary)[0];
+        map3d.addSource("desa-outside-mask-src", {
+          type: "geojson",
+          data: {
+            type: "Feature",
+            geometry: {
+              type: "Polygon",
+              coordinates: [outerWorldRing, [...desaRing].reverse()]
+            }
+          }
+        });
+        map3d.addLayer({
+          id: "desa-outside-mask-fill",
+          type: "fill",
+          source: "desa-outside-mask-src",
+          layout: { visibility: focusEnabled ? "visible" : "none" },
+          paint: { "fill-color": "#111827", "fill-opacity": 0.62 }
+        });
+
         map3d.addSource("desa-src", {
           type: "geojson",
-          data: { type: "Feature", geometry: { type: "Polygon", coordinates: toGeoJsonRing(DATA.desaBansariBoundary) } }
+          data: { type: "Feature", geometry: { type: "Polygon", coordinates: [desaRing] } }
         });
         map3d.addLayer({
           id: "desa-halo",
@@ -1745,10 +1748,10 @@
       ).join("");
       archiveContent.innerHTML = `
         <div class="legend-grid">
-          <div class="legend-item"><span class="legend-box" style="background:#10b981;box-shadow:0 0 8px #34d399"></span><span><strong>Dusun Malatan (CORE / Pusat)</strong></span></div>
+          <div class="legend-item"><span class="legend-box" style="background:#10b981;box-shadow:0 0 8px #34d399"></span><span><strong>Dusun Malatan (Wilayah Inti)</strong></span></div>
           ${neighbors}
-          <div class="legend-item"><span class="legend-box" style="background:repeating-linear-gradient(90deg,#dc2626 0 5px,#fff 5px 8px);border:1px solid #dc2626"></span><span>Batas Luar Desa Bansari</span></div>
-          <div class="legend-item"><span class="legend-box" style="background:linear-gradient(135deg,#10b981 50%,#475569 50%)"></span><span>Luar Desa Bansari Hitam-Putih</span></div>
+          <div class="legend-item"><span class="legend-box" style="background:repeating-linear-gradient(90deg,#dc2626 0 5px,#fff 5px 8px);border:1px solid #dc2626"></span><span>Batas Resmi Desa Bansari (33.23.16.2001)</span></div>
+          <div class="legend-item"><span class="legend-box" style="background:linear-gradient(135deg,#10b981 50%,#475569 50%)"></span><span>Dalam Desa Bansari Berwarna · Luar Hitam-Putih</span></div>
         </div>
       `;
     } else {
@@ -1788,6 +1791,7 @@
   });
 
   // Init
+  telZoom.textContent = map.getZoom();
   populateRouteSelects();
   renderList();
 })();
