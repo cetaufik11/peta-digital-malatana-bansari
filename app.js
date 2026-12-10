@@ -311,7 +311,7 @@
   const activityZones = [
     { coords: [-7.28058, 110.05173], radius: 110, color: "#10b981", label: "Zona Inti Bina Damai (Masjid - TPQ - GKJ)" },
     { coords: [-7.27990, 110.05286], radius: 65, color: "#f59e0b", label: "Zona Sosial & Gedung Kesenian Malatan" },
-    { coords: [-7.28000, 110.05090], radius: 90, color: "#e07a5f", label: "Zona Sejarah & Adat (Makam Mbah Kyai Malat - Lumpang Dongkol)" }
+    { coords: [-7.27920, 110.05245], radius: 95, color: "#e07a5f", label: "Zona Sejarah & Adat (Makam Mbah Kyai Malat - Sendang Utara - Lumpang Dongkol)" }
   ];
   activityZones.forEach((z) => {
     L.circle(z.coords, {

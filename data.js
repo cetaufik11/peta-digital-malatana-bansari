@@ -192,23 +192,23 @@ window.MALATANA_DATA = {
       num: "03",
       code: "MLT-03",
       name: "Makam Mbah Kyai Malat",
-      subtitle: "Situs Cikal Bakal Babad Alas & Lokasi Sakral Tradisi Nyadran",
+      subtitle: "Pemakaman Umum Utara, Situs Cikal Bakal & Tradisi Nyadran",
       cat: "sejarah",
       catLabel: "Sejarah & Adat",
       color: "#e07a5f",
-      lat: -7.28010,
-      lng: 110.05045,
-      elev: 1332,
-      gpsVerified: false,
-      desc: "Kompleks pemakaman leluhur di sabuk atas barat laut Dusun Malatan yang diyakini warga sebagai tempat peristirahatan Mbah Kyai Malat, tokoh cikal bakal pembuka permukiman (babad alas) Dusun Malatan. Menjadi pusat tradisi tahunan Nyadran (Sadranan Sarean), besik makam, dan doa bersama warga.",
+      lat: -7.27912,
+      lng: 110.05278,
+      elev: 1320,
+      gpsVerified: true,
+      desc: "Kompleks pemakaman umum di sisi utara Dusun Malatan, tepat di samping Sendang dan Hulu Mata Air Utara. Di area pemakaman inilah bersemayam Mbah Kyai Malat, tokoh cikal bakal pembuka permukiman (babad alas) Dusun Malatan, sekaligus pusat tradisi tahunan Nyadran (Sadranan Sarean), besik makam, dan doa bersama warga.",
       quote: "Nyadran di makam leluhur bukan sekadar mendoakan pendahulu yang telah tiada, melainkan merawat ikatan paseduluran warga yang masih hidup.",
       quoteCite: "Tutur Lisan Sesepuh Dusun Malatan",
       specs: {
-        "Koordinat WGS84": "-7.280100, 110.050450",
-        "Elevasi": "± 1.332 mdpl",
+        "Koordinat WGS84": "-7.279120, 110.052780",
+        "Elevasi": "± 1.320 mdpl",
+        "Lokasi": "Kompleks Pemakaman Umum Utara (samping Sendang Utara)",
         "Ritus Adat": "Nyadran / Sadranan Sarean & Besik Makam",
-        "Nilai Historis": "Cikal Bakal Penamaan & Babad Alas Malatan",
-        "Status Koordinat": "Perkiraan (Kalibrasi Peta 2018, perlu verifikasi GPS lapangan)"
+        "Status Koordinat": "Terverifikasi Citra Satelit & Konfirmasi Lokasi"
       }
     },
     {
