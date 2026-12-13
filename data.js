@@ -224,7 +224,7 @@ window.MALATANA_DATA = {
       id: "lumpang-dongkol",
       num: "04",
       code: "MLT-04",
-      name: "Lumpang Dongkol",
+      name: "Situs Lumpang Kyai Dongko",
       subtitle: "Situs Artefak Batu di Alur Sungai Utara Dusun Malatan",
       cat: "sejarah",
       catLabel: "Sejarah & Adat",
@@ -233,11 +233,13 @@ window.MALATANA_DATA = {
       lng: 110.05182,
       elev: 1325,
       gpsVerified: false,
-      desc: "Situs peninggalan tradisional berupa lumpang batu (Lumpang Dongkol) yang berada di kawasan alur sungai sisi utara Dusun Malatan. Menjadi penanda sejarah permukiman lama dan warisan kebudayaan agraris masyarakat lereng Gunung Sindoro.",
+      desc: "Situs peninggalan tradisional berupa lumpang dan umpak batu (Lumpang Kyai Dongko) yang berada di kawasan alur sungai sisi utara Dusun Malatan. Menjadi penanda sejarah permukiman lama dan warisan kebudayaan agraris masyarakat lereng Gunung Sindoro.",
       specs: {
         "Koordinat WGS84": "-7.279400, 110.051820",
         "Elevasi": "± 1.325 mdpl",
         "Kategori Warisan": "Artefak Batu & Cagar Budaya Lokal",
+        "Kondisi Temuan": "Masih di lokasi",
+        "Status Kajian": "Perlu kajian ahli cagar budaya",
         "Lokasi": "Alur Sungai Utara, Dusun Malatan, Desa Bansari",
         "Status Koordinat": "Perkiraan tepi alur sungai utara (perlu verifikasi GPS lapangan)"
       }
@@ -246,23 +248,24 @@ window.MALATANA_DATA = {
       id: "gedung-kesenian",
       num: "05",
       code: "MLT-05",
-      name: "Gedung Kesenian & Balai Warga Dusun Malatan",
+      name: "Gedung Argobudoyo (Balai Kesenian Malatan)",
       subtitle: "Pusat Kesenian Rakyat, Balai Musyawarah & Posyandu Dusun",
       cat: "budaya",
       catLabel: "Budaya & Sosial",
       color: "#f59e0b",
-      lat: -7.27990,
-      lng: 110.05286,
+      lat: -7.2797592,
+      lng: 110.0527414,
       elev: 1315,
       gpsVerified: true,
-      desc: "Gedung Kesenian sekaligus Balai Warga Dusun Malatan di simpang utama dusun. Berfungsi sebagai tempat latihan kesenian rakyat (Jaran Kepang, Topeng Ireng, Kubro Siswo), gelaran Merti Dusun, pelayanan RT/RW dan Posyandu, serta ruang musyawarah warga (tercatat sebagai tuan rumah Musrenbang Kecamatan Bansari 2019).",
+      desc: "Gedung Argobudoyo, dikenal juga sebagai Gedung Kesenian dan Balai Warga Dusun Malatan, berada di simpang utama dusun. Berfungsi sebagai tempat latihan kesenian rakyat (Jaran Kepang, Topeng Ireng, Kubro Siswo), gelaran Merti Dusun, pelayanan RT/RW dan Posyandu, serta ruang musyawarah warga (tercatat sebagai tuan rumah Musrenbang Kecamatan Bansari 2019).",
       specs: {
-        "Koordinat WGS84": "-7.279900, 110.052860",
+        "Nama Gedung": "Gedung Argobudoyo (tutur Bpk. Turatman, Kepala Dusun)",
+        "Koordinat WGS84": "-7.279759, 110.052741",
         "Elevasi": "± 1.315 mdpl",
         "Alamat": "Simpang Utama Tengah, Dusun Malatan",
         "Fungsi Utama": "Gedung Kesenian, Balai Warga, Posyandu & Musyawarah",
         "Arsip Penting": "Lokasi Musrenbang Kec. Bansari 2019 (Pemprov Jateng)",
-        "Status Koordinat": "Terverifikasi Google Maps"
+        "Status Koordinat": "Titik Google Maps dari warga (12 Des 2026)"
       }
     },
     {
@@ -300,7 +303,7 @@ window.MALATANA_DATA = {
       lng: 110.05356,
       elev: 1311,
       gpsVerified: false,
-      desc: "Fasilitas ibadah lingkungan dan pos keamanan swakarsa warga di kawasan permukiman padat sebelah timur Gedung Kesenian Malatan.",
+      desc: "Fasilitas ibadah lingkungan dan pos keamanan swakarsa warga di kawasan permukiman padat sebelah timur Gedung Argobudoyo (Balai Kesenian Malatan).",
       specs: {
         "Koordinat WGS84": "-7.279520, 110.053560",
         "Elevasi": "± 1.311 mdpl",
@@ -353,5 +356,119 @@ window.MALATANA_DATA = {
         "Status Koordinat": "Terverifikasi Citra Satelit"
       }
     }
-  ]
+  ],
+  // Diadaptasi dari Atlas Malatan (cetaufik11/atlas-malatan), 13 Des 2026
+  siteNarration: {
+    "masjid-al-muqorobbin": {
+      "audio": "masjid-al-muqorobbin",
+      "status": "observasi",
+      "text": "Masjid Jami' Al-Muqorobbin Malatan. Masjid utama di jantung permukiman Dusun Malatan. Dalam sejarah sosial dusun, renovasi dan perawatan lingkungan masjid ini melibatkan gotong royong, sambatan, seluruh warga tanpa memandang perbedaan agama, menjadi bukti hidup kerukunan di lereng Gunung Sindoro."
+    },
+    "gkj-sindoro": {
+      "audio": "gkj-sindoro",
+      "status": "observasi",
+      "text": "GKJ Sindoro Pepanthan Malatan. Gereja Kristen Jawa, GKJ, Sindoro Pepanthan Malatan berdiri berdampingan secara damai dengan pemukiman warga Muslim dan hanya berjarak sekitar 82 meter dari Masjid Jami' Al-Muqorobbin. Keberadaannya menjadi objek rujukan akademik nasional tentang harmoni lintas iman pedesaan Jawa."
+    },
+    "tpq-malatana": {
+      "audio": "tpq-malatana",
+      "status": "observasi",
+      "text": "TPQ, Taman Pendidikan Al-Quran, Malatan. Lembaga pendidikan Al-Quran sore hari bagi anak-anak Dusun Malatan. Selain pembelajaran baca-tulis Al-Qur'an, TPQ ini juga menjadi mitra aktif mahasiswa KKN UNY dalam kegiatan pendampingan edukasi, dongeng sejarah lokal, dan pembinaan akhlak."
+    },
+    "sendang-terasering-utara": {
+      "audio": "sendang-terasering-utara",
+      "status": "draf",
+      "text": "Sendang Tua dan Hulu Mata Air Malatan. Titik mata air pegunungan di alur sungai utara Dusun Malatan yang berhulu langsung dari lereng Gunung Sindoro. Sejak masa awal pembukaan dusun, sumber air ini menopang kebutuhan domestik warga dan irigasi lahan hortikultura, serta dijaga kelestariannya melalui adat Merti Sendang. Catatan: narasi ini masih draf dan belum diverifikasi ke narasumber."
+    },
+    "mushola-blok-timur": {
+      "audio": "mushola-blok-timur",
+      "status": "draf",
+      "text": "Mushola atau Masjid Permukiman Sisi Timur. Tempat ibadah yang melayani keluarga di sayap permukiman timur Dusun Malatan menjelang batas jembatan timur, tercatat pada Peta Desa Bansari 2018. Menjadi pusat kegiatan Yasinan, tahlilan, dan tadarus warga RT sisi timur. Catatan: narasi ini masih draf dan belum diverifikasi ke narasumber."
+    },
+    "makam-mbah-kyai-malat": {
+      "status": "legenda"
+    },
+    "lumpang-dongkol": {
+      "status": "perlu-kajian"
+    }
+  },
+  siteSources: {
+    "masjid-al-muqorobbin": [
+      "Dokumentasi Studi Bina Damai Dusun Malatan (UIN Sunan Kalijaga, 2022)"
+    ],
+    "gkj-sindoro": [
+      "Arsip Sejarah Lisan & Kajian Sosiologi Agama Dusun Malatan"
+    ],
+    "gedung-kesenian": [
+      "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026): nama gedung Argobudoyo",
+      "Catatan Kebudayaan Karang Taruna & Sesepuh Dusun Malatan"
+    ],
+    "tpq-malatana": [
+      "Observasi Lapangan Proker Pendidikan KKN UNY 2026"
+    ],
+    "makam-mbah-kyai-malat": [
+      "Tutur Lisan Sesepuh Dusun Malatan",
+      "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026)"
+    ],
+    "lumpang-dongkol": [
+      "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026)"
+    ],
+    "sendang-terasering-utara": [
+      "Kearifan Ekologi Warga Lereng Gunung Sindoro"
+    ],
+    "mushola-blok-timur": [
+      "Dokumentasi Spasial KKN UNY 2026",
+      "Peta Desa Bansari 2018 (KKN Undip)"
+    ]
+  },
+  siteLegend: {
+    "makam-mbah-kyai-malat": "mbah-nyai-malat"
+  },
+  siteFind: {
+    "lumpang-dongkol": "lumpang-umpak"
+  },
+  heritage: {
+    "intro": "Bagian ini membedakan dengan tegas antara kisah tutur tinular (legenda) dan temuan fisik di lapangan, sesuai kaidah historiografi. Semua isinya belum melalui kajian ahli cagar budaya.",
+    "legends": [
+      {
+        "id": "mbah-nyai-malat",
+        "title": "Kisah Mbah Malat & Nyai Malat",
+        "status": "legenda",
+        "summary": "Menurut tutur tinular yang berkembang di kalangan warga, nama Dusun Malatan tidak lepas dari kisah Mbah Malat dan Nyai Malat yang dipercaya sebagai cikal bakal wilayah ini. Kisah ini diwariskan secara lisan dan belum memiliki catatan tertulis sezaman.",
+        "traces": "Sebuah makam yang diyakini sebagai petilasan Mbah Malat. Sebagian warga juga mengaku pernah \"dimimpikan\" oleh sosok yang dikaitkan dengan leluhur tersebut, sebuah kepercayaan lokal yang lazim di situs petilasan pedesaan Jawa.",
+        "siteId": "makam-leluhur",
+        "source": "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026)"
+      }
+    ],
+    "finds": [
+      {
+        "id": "lumpang-umpak",
+        "title": "Situs Lumpang Kyai Dongko",
+        "status": "perlu-kajian",
+        "condition": "Masih di lokasi",
+        "summary": "Lumpang dan umpak batu ditemukan di pinggir sungai wilayah Dusun Malatan, diduga sisa struktur bangunan kuno. Berpotensi menjadi cagar budaya yang perlu didata resmi.",
+        "location": null,
+        "locationNote": "Pinggir sungai, koordinat belum disurvei. Gunakan tombol \"Catat titik temuan\" saat berada di lokasi.",
+        "source": "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026)"
+      },
+      {
+        "id": "struktur-candi",
+        "title": "Struktur Diduga Candi",
+        "status": "perlu-kajian",
+        "condition": "Tidak di lokasi — diambil seorang warga untuk \"diamankan\", identitas tidak diketahui",
+        "summary": "Warga pernah menemukan struktur yang diduga candi di kawasan ini. Benda tersebut kemudian diambil oleh seorang warga untuk diamankan secara pribadi; hingga kini identitasnya tidak diketahui, termasuk oleh Kepala Dusun. Catatan ini tidak menuduh siapa pun; siapa pun yang mengetahui keberadaannya diimbau melapor ke perangkat dusun demi pelestarian bersama.",
+        "location": null,
+        "locationNote": "Lokasi temuan awal belum dipetakan.",
+        "source": "Tutur Bpk. Turatman, Kepala Dusun Malatan (2026)"
+      }
+    ],
+    "law": {
+      "title": "Mengapa perlu dilaporkan?",
+      "points": [
+        "UU No. 11 Tahun 2010 tentang Cagar Budaya meminta setiap orang yang menemukan benda yang diduga cagar budaya untuk melaporkannya ke instansi berwenang paling lambat 30 hari sejak ditemukan.",
+        "Benda yang dilaporkan akan dikaji oleh Tim Ahli Cagar Budaya. Penemu yang melapor dapat memperoleh kompensasi; pelaporan bukan berarti benda disita secara sepihak.",
+        "Instansi terkait: Dinas Kebudayaan/Dinas Pendidikan & Kebudayaan Kabupaten Temanggung dan Balai Pelestarian Kebudayaan (BPK) Wilayah X Jawa Tengah."
+      ],
+      "disclaimer": "Ringkasan ini untuk edukasi, bukan nasihat hukum. Rujuk teks undang-undang dan instansi terkait untuk kepastian."
+    }
+  }
 };

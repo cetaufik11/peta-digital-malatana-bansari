@@ -1263,3 +1263,21 @@ html, body {
 }
 .source-link-card:hover { border-color: #10b981; }
 .source-link-card small { color: var(--text-muted); display: block; font-size: 11px; }
+
+/* ===== Narasi & isi sejarah per situs (diadaptasi dari Atlas Malatan) ===== */
+.site-narration { background: var(--bg-card); border: 1px solid rgba(110, 231, 183, 0.25); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 16px; }
+.site-narration-head { font-size: 12px; font-weight: 700; color: #6ee7b7; margin-bottom: 8px; }
+.site-narration-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.site-narration small, .site-heritage-card small { display: block; font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.site-narration-text { margin-top: 8px; font-size: 12px; color: var(--text-secondary, var(--text-muted)); }
+.site-narration-text summary { cursor: pointer; color: #6ee7b7; }
+.site-narration-text p { margin-top: 6px; line-height: 1.5; }
+.site-heritage-card { background: var(--bg-card); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 16px; border-left: 3px solid #e07a5f; }
+.site-heritage-card h4 { font-size: 14px; margin: 6px 0; color: var(--text-primary); }
+.site-heritage-card p { font-size: 13px; line-height: 1.5; margin-bottom: 6px; color: var(--text-primary); }
+.site-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; }
+.site-badge.legenda { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+.site-badge.kajian { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+.site-sources { margin-bottom: 16px; }
+.site-sources ul, .site-law-list { padding-left: 18px; font-size: 12px; line-height: 1.5; color: var(--text-muted); }
+.site-heritage-intro { font-size: 12px; color: var(--text-muted); line-height: 1.5; }

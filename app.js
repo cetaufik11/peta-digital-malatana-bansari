@@ -310,8 +310,8 @@
   const heatmapLayer = L.layerGroup();
   const activityZones = [
     { coords: [-7.28058, 110.05173], radius: 110, color: "#10b981", label: "Zona Inti Bina Damai (Masjid - TPQ - GKJ)" },
-    { coords: [-7.27990, 110.05286], radius: 65, color: "#f59e0b", label: "Zona Sosial & Gedung Kesenian Malatan" },
-    { coords: [-7.27920, 110.05245], radius: 95, color: "#e07a5f", label: "Zona Sejarah & Adat (Makam Mbah Kyai Malat - Sendang Utara - Lumpang Dongkol)" }
+    { coords: [-7.27976, 110.05274], radius: 65, color: "#f59e0b", label: "Zona Sosial & Gedung Argobudoyo (Balai Kesenian Malatan)" },
+    { coords: [-7.27920, 110.05245], radius: 95, color: "#e07a5f", label: "Zona Sejarah & Adat (Makam Mbah Kyai Malat - Sendang Utara - Situs Lumpang Kyai Dongko)" }
   ];
   activityZones.forEach((z) => {
     L.circle(z.coords, {
@@ -470,6 +470,8 @@
           : ""
       }
 
+      ${renderSiteHeritage(poi)}
+
       ${specsRows ? `<div class="d-specs">${specsRows}</div>` : ""}
 
       <div class="d-actions">
@@ -482,6 +484,8 @@
         ${poi.isCustom ? `<button class="btn-danger" id="btnDeleteCustom">🗑️ Hapus Titik Survei Ini</button>` : ""}
       </div>
     `;
+
+    bindSiteNarration(poi);
 
     document.getElementById("btnCopyCoord").addEventListener("click", (e) => {
       const val = e.currentTarget.dataset.coord;
@@ -510,6 +514,7 @@
   }
 
   function closeDrawer() {
+    stopStoryVoice();
     selectedId = null;
     detailDrawer.classList.remove("open");
     detailDrawer.setAttribute("aria-hidden", "true");
@@ -1601,7 +1606,7 @@
     {
       year: "Warisan Lintas Generasi",
       title: "Tradisi Sedekah Bumi & Seni Kesenian Rakyat",
-      desc: "Pelestarian ritual syukur panen, gotong royong pembangunan dusun, serta latihan seni Jaran Kepang dan Topeng Ireng di Gedung Kesenian Malatan."
+      desc: "Pelestarian ritual syukur panen, gotong royong pembangunan dusun, serta latihan seni Jaran Kepang dan Topeng Ireng di Gedung Argobudoyo (Balai Kesenian Malatan)."
     },
     {
       year: "2019",
@@ -1679,6 +1684,124 @@
     window.speechSynthesis.speak(utter);
   }
 
+
+  // ===== Narasi & isi sejarah per situs (diadaptasi dari Atlas Malatan) =====
+  const SITE_NARRATION = DATA.siteNarration || {};
+  const SITE_SOURCES = DATA.siteSources || {};
+  const HERITAGE = DATA.heritage || { legends: [], finds: [], law: null };
+  const STATUS_LABEL = { legenda: "Legenda / tutur tinular", draf: "Draf, belum diverifikasi", "perlu-kajian": "Perlu kajian ahli", observasi: "Hasil observasi" };
+
+  function siteVoiceKey() {
+    return selectedVoice === "gadis" ? "kore" : "charon";
+  }
+
+  function siteSpeechText(poi) {
+    const n = SITE_NARRATION[poi.id];
+    if (n && n.text) return n.text;
+    const parts = [poi.name + ".", poi.desc || ""];
+    const lg = (HERITAGE.legends || []).find((l) => l.id === (DATA.siteLegend || {})[poi.id]);
+    if (lg) parts.push(lg.summary, "Catatan: kisah ini adalah legenda atau tutur tinular warga, bukan fakta sejarah yang terverifikasi.");
+    return parts.filter(Boolean).join(" ").replace(/[()]/g, ", ").replace(/\s*&\s*/g, " dan ");
+  }
+
+  function renderSiteHeritage(poi) {
+    if (poi.isCustom) return "";
+    const n = SITE_NARRATION[poi.id];
+    const studio = n && n.audio;
+    const lgId = (DATA.siteLegend || {})[poi.id];
+    const fdId = (DATA.siteFind || {})[poi.id];
+    const lg = (HERITAGE.legends || []).find((l) => l.id === lgId);
+    const fd = (HERITAGE.finds || []).find((f) => f.id === fdId);
+    const srcs = SITE_SOURCES[poi.id] || [];
+    return `
+      <div class="site-narration">
+        <div class="site-narration-head">🎙️ Narasi Situs</div>
+        <div class="site-narration-row">
+          <button class="tab-btn ${selectedVoice !== "gadis" ? "active" : ""}" data-site-voice="ardi">👨 Pria</button>
+          <button class="tab-btn ${selectedVoice === "gadis" ? "active" : ""}" data-site-voice="gadis">👩 Wanita</button>
+          <button class="btn-secondary" id="btnPlaySite">🔊 Dengarkan</button>
+          <button class="btn-secondary" id="btnStopSite">⏹</button>
+        </div>
+        <small>${studio ? "Rekaman studio (Gemini TTS) dari Atlas Malatan." : "Dibacakan suara perangkat; rekaman studio untuk situs ini belum dibuat."}${n && n.status && STATUS_LABEL[n.status] ? " Status naskah: " + escapeHtml(STATUS_LABEL[n.status]) + "." : ""}</small>
+        ${studio ? `<details class="site-narration-text"><summary>Teks narasi</summary><p>${escapeHtml(n.text)}</p></details>` : ""}
+      </div>
+      ${lg ? `
+      <div class="site-heritage-card">
+        <span class="site-badge legenda">Legenda</span>
+        <h4>${escapeHtml(lg.title)}</h4>
+        <p>${escapeHtml(lg.summary)}</p>
+        ${lg.traces ? `<p><strong>Jejak:</strong> ${escapeHtml(lg.traces)}</p>` : ""}
+        <small>Sumber: ${escapeHtml(lg.source)}</small>
+      </div>` : ""}
+      ${fd ? `
+      <div class="site-heritage-card">
+        <span class="site-badge kajian">Perlu kajian</span>
+        <h4>${escapeHtml(fd.title)}</h4>
+        <p>${escapeHtml(fd.summary)}</p>
+        <p><strong>Kondisi:</strong> ${escapeHtml(fd.condition)}</p>
+        <small>Sumber: ${escapeHtml(fd.source)}</small>
+      </div>` : ""}
+      ${srcs.length ? `
+      <div class="site-sources">
+        <div class="site-narration-head">📚 Sumber</div>
+        <ul>${srcs.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ul>
+      </div>` : ""}
+    `;
+  }
+
+  function playSiteNarration(poi) {
+    stopStoryVoice();
+    const n = SITE_NARRATION[poi.id];
+    if (n && n.audio) {
+      activeAudio = new Audio(`./audio/situs/${siteVoiceKey()}/${n.audio}.mp3`);
+      activeAudio.play().catch(() => {
+        showToast("Rekaman gagal dimuat, beralih ke suara perangkat");
+        speakBrowserId(siteSpeechText(poi));
+      });
+      showToast(`Memutar narasi ${poi.name}`);
+    } else {
+      speakBrowserId(siteSpeechText(poi));
+      showToast(`Membacakan ${poi.name} (suara perangkat)`);
+    }
+  }
+
+  function bindSiteNarration(poi) {
+    const play = document.getElementById("btnPlaySite");
+    if (!play) return;
+    play.addEventListener("click", () => playSiteNarration(poi));
+    document.getElementById("btnStopSite").addEventListener("click", () => stopStoryVoice());
+    drawerBody.querySelectorAll("[data-site-voice]").forEach((b) => {
+      b.addEventListener("click", () => {
+        selectedVoice = b.dataset.siteVoice;
+        localStorage.setItem(BOT_VOICE_KEY, selectedVoice);
+        drawerBody.querySelectorAll("[data-site-voice]").forEach((x) => x.classList.toggle("active", x === b));
+        showToast(`Suara narasi: ${selectedVoice === "gadis" ? "wanita" : "pria"}`);
+      });
+    });
+  }
+
+  function renderHeritageTab() {
+    const law = HERITAGE.law;
+    const badge = (s) => s === "legenda" ? `<span class="site-badge legenda">Legenda</span>` : `<span class="site-badge kajian">Perlu kajian</span>`;
+    return `
+      <p class="site-heritage-intro">${escapeHtml(HERITAGE.intro || "")}</p>
+      <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin:10px 0 8px;">📖 Kisah Tutur</div>
+      ${(HERITAGE.legends || []).map((l) => `
+        <div class="story-card">${badge(l.status)}<h4>${escapeHtml(l.title)}</h4><p>${escapeHtml(l.summary)}</p>${l.traces ? `<p><strong>Jejak:</strong> ${escapeHtml(l.traces)}</p>` : ""}<small>Sumber: ${escapeHtml(l.source)}</small></div>
+      `).join("")}
+      <div style="font-size:12px;font-weight:700;color:#6ee7b7;margin:10px 0 8px;">🏺 Temuan Fisik</div>
+      ${(HERITAGE.finds || []).map((f) => `
+        <div class="story-card">${badge(f.status)}<h4>${escapeHtml(f.title)}</h4><p>${escapeHtml(f.summary)}</p><p><strong>Kondisi:</strong> ${escapeHtml(f.condition)}</p>${f.locationNote ? `<p><strong>Lokasi:</strong> ${escapeHtml(f.locationNote)}</p>` : ""}<small>Sumber: ${escapeHtml(f.source)}</small></div>
+      `).join("")}
+      ${law ? `
+        <div class="story-card">
+          <h4>⚖️ ${escapeHtml(law.title)}</h4>
+          <ul class="site-law-list">${law.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          <small>${escapeHtml(law.disclaimer)}</small>
+        </div>` : ""}
+    `;
+  }
+
   function renderArchiveTab(tabName) {
     if (tabName === "story") {
       archiveContent.innerHTML = `
@@ -1742,6 +1865,8 @@
           `).join("")}
         </div>
       `;
+    } else if (tabName === "heritage") {
+      archiveContent.innerHTML = renderHeritageTab();
     } else if (tabName === "legend") {
       const neighbors = (DATA.neighborBoundaries || []).map(
         (d) => `<div class="legend-item"><span class="legend-box" style="background:${d.color};opacity:0.75"></span><span>${escapeHtml(d.name)}</span></div>`
