@@ -1661,8 +1661,11 @@
   function playStoryVoice(ch) {
     stopStoryVoice();
     const audioPath = `./audio/${selectedVoice}-${ch.audioKey}.mp3`;
-    activeAudio = new Audio(audioPath);
-    activeAudio.play().catch(() => {
+    const storyAudio = new Audio(audioPath);
+    activeAudio = storyAudio;
+    storyAudio.play().catch((err) => {
+      // Dihentikan atau diganti audio lain sebelum sempat diputar: bukan gagal muat.
+      if (activeAudio !== storyAudio || (err && err.name === "AbortError")) return;
       showToast("Audio studio gagal dimuat, beralih ke suara browser");
       speakBrowserId(ch.text);
     });
@@ -1753,8 +1756,11 @@
     stopStoryVoice();
     const n = SITE_NARRATION[poi.id];
     if (n && n.audio) {
-      activeAudio = new Audio(`./audio/situs/${siteVoiceKey()}/${n.audio}.mp3`);
-      activeAudio.play().catch(() => {
+      const siteAudio = new Audio(`./audio/situs/${siteVoiceKey()}/${n.audio}.mp3`);
+      activeAudio = siteAudio;
+      siteAudio.play().catch((err) => {
+        // Dihentikan atau diganti audio lain sebelum sempat diputar: bukan gagal muat.
+        if (activeAudio !== siteAudio || (err && err.name === "AbortError")) return;
         showToast("Rekaman gagal dimuat, beralih ke suara perangkat");
         speakBrowserId(siteSpeechText(poi));
       });
